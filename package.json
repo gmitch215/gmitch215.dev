@@ -63,7 +63,7 @@
     "*.{js,ts,vue,css,md}": "prettier --write"
   },
   "overrides": {
-    "@unhead/vue": "3.5.4",
-    "unhead": "3.5.4"
+    "@unhead/vue": "3.5.5",
+    "unhead": "3.5.5"
   }
 }
