@@ -1,4 +1,5 @@
 {
+  "anachron": 1,
   "api": 1,
   "bastion": 1,
   "battlecards": 3,
@@ -6,14 +7,15 @@
   "burrow": 1,
   "bytebox": 2,
   "cartridge": 2,
-  "cmdfx": 17,
+  "cmdfx": 18,
   "collegedb": 34,
+  "dashboard": 1,
   "doc2lora": 4,
   "drangler": 1,
   "drift": 1,
-  "drupflare": 2,
+  "drupflare": 3,
   "durabledb": 1,
-  "edgeport": 10,
+  "edgeport": 11,
   "folio": 1,
   "gitle": 2,
   "gmux": 1,
@@ -42,6 +44,7 @@
   "tabroomapi": 2,
   "terminal-miner": 4,
   "tinyimg": 1,
-  "worker": 2,
+  "weft": 1,
+  "worker": 3,
   "workforce": 1
 }

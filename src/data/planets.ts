@@ -169,7 +169,7 @@ export const PLANETS: PlanetConfig[] = [
 		order: 9,
 		name: 'Substrate',
 		era: 'Runtime',
-		year: 'Aug-Oct 2026',
+		year: 'Aug-Dec 2026',
 		surface: 'wasm',
 		color: '#f38020',
 		emissive: '#3d1400',

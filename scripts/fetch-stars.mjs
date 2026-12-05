@@ -54,6 +54,9 @@ const REPOS = [
 	'drupflare/drangler',
 	'drupflare/spool',
 	'gmitch215/folio',
+	'gmitch215/weft',
+	'drupflare/anachron',
+	'drupflare/dashboard',
 	'gmitch215/SuperAdvancements'
 ];
 

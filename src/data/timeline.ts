@@ -1,3 +1,5 @@
+import live from '~/data/live.json';
+
 export interface Era {
 	year: number;
 	commits: number;
@@ -29,7 +31,7 @@ export const ERAS: Era[] = [
 		year: 2024,
 		commits: 2127,
 		era: 'Breadth',
-		headline: 'Ten languages, five registries',
+		headline: 'Ten languages, one benchmark',
 		flagship: { name: 'benchmarks', stars: 6 }
 	},
 	{
@@ -41,10 +43,10 @@ export const ERAS: Era[] = [
 	},
 	{
 		year: 2026,
-		commits: 8045,
+		commits: 9217,
 		era: 'Impact',
 		headline: 'Runtimes for Workers, and what hosting costs',
-		annualized: 9500,
+		annualized: 9900,
 		flagship: { name: 'phasm', stars: 1 }
 	}
 ];
@@ -53,14 +55,18 @@ export const ERAS: Era[] = [
 export const ORG_COMMITS = 714;
 
 export const LOCAL_COMMITS = ERAS.reduce((sum, e) => sum + e.commits, 0);
-export const TOTAL_COMMITS = LOCAL_COMMITS + ORG_COMMITS;
+// the report's headline is 18,457 while its yearly table sums to 18,447; the ten extra are undated
+export const UNDATED_COMMITS = 10;
+export const TOTAL_COMMITS = LOCAL_COMMITS + ORG_COMMITS + UNDATED_COMMITS;
 
 // 2026 is a partial year; every figure above was recounted by script on this date
-export const CENSUS_DATE = 'November 4, 2026';
-export const CENSUS_THRU = 'Nov 4';
-export const CENSUS_MONTHS = 10;
-export const REPOS_COUNTED = 119;
-export const CONTRIBUTIONS_12MO = 10979;
+export const CENSUS_DATE = 'December 5, 2026';
+export const CENSUS_THRU = 'Dec 5';
+export const REPOS_COUNTED = 123;
+
+// github's own contribution count, refreshed from the API at build time and again in the browser
+export const CONTRIBUTIONS = live.github.total;
+export const CONTRIBUTIONS_BY_YEAR = live.github.years as Record<string, number>;
 
 // participation in other people's projects; GitHub API reads on the census date
 export const ECOSYSTEM = {
@@ -150,30 +156,34 @@ export interface Language {
 	note?: string;
 }
 
-// all-time percentages and hours are live WakaTime reads; recent = trailing twelve months
-export const LANGUAGES: Language[] = [
-	{ name: 'Java', icon: 'logos:java', pct: 23.6, hours: 1253 },
-	{ name: 'Kotlin', icon: 'logos:kotlin-icon', pct: 15.4, hours: 820, recent: 6.0 },
-	{ name: 'TypeScript', icon: 'logos:typescript-icon', pct: 13.4, hours: 713, recent: 33.1 },
-	{ name: 'Markdown', icon: 'logos:markdown', pct: 8.8, hours: 469, recent: 13.7 },
-	{ name: 'Vue', icon: 'logos:vue', pct: 5.7, hours: 301, recent: 16.7 },
-	{ name: 'PHP', icon: 'logos:php', pct: 3.3, hours: 174, recent: 7.9 },
-	{ name: 'C', icon: 'logos:c', pct: 2.7, hours: 146 },
+const LANGUAGE_NOTES: Language[] = [
+	{ name: 'Java', icon: 'logos:java' },
+	{ name: 'Kotlin', icon: 'logos:kotlin-icon', recent: 6.0 },
+	{ name: 'TypeScript', icon: 'logos:typescript-icon', recent: 33.1 },
+	{ name: 'Vue', icon: 'logos:vue', recent: 16.7 },
+	{ name: 'PHP', icon: 'logos:php', recent: 7.9 },
+	{ name: 'C', icon: 'logos:c' },
 	{ name: 'C++', icon: 'logos:c-plusplus', note: 'PendulumFX, Terminal Miner' },
 	{ name: 'JavaScript', icon: 'logos:javascript', note: 'the first language' },
-	{ name: 'Python', icon: 'logos:python', note: 'doc2lora, LevelZ bindings' },
-	{ name: 'Rust', icon: 'logos:rust', note: 'systems experiments' }
+	{ name: 'Python', icon: 'logos:python', note: 'doc2lora, LevelZ bindings' }
 ];
+
+// pct and hours come from wakatime at build time; recent is report-only because last_year needs auth
+export const LANGUAGES: Language[] = LANGUAGE_NOTES.map((l) => {
+	const waka = live.wakatime.languages.find((w) => w.name === l.name);
+	return waka ? { ...l, pct: waka.pct, hours: waka.hours } : l;
+});
 
 export const WAKATIME = {
 	since: 'February 2022',
-	totalHours: 4777,
-	dailyAverage: '3 hrs 3 mins',
+	totalHours: live.wakatime.totalHours,
+	dailyAverage: live.wakatime.dailyAverage,
 	recentHours: 1525,
 	recentDailyAverage: '4 hrs 31 mins'
 };
 
 export interface Stat {
+	key?: 'contributions' | 'stars';
 	value: number;
 	suffix?: string;
 	prefix?: string;
@@ -183,15 +193,17 @@ export interface Stat {
 
 export const STATS: Stat[] = [
 	{
-		value: TOTAL_COMMITS,
-		label: 'Commits Since 2019',
-		footnote: 'volume and consistency; not every day was deep work, and I am the first to say so'
+		key: 'contributions',
+		value: CONTRIBUTIONS,
+		label: 'GitHub Contributions Since 2019',
+		footnote: "GitHub's count, and it flatters me. Plenty of those are dependency bumps."
 	},
 	{
+		key: 'stars',
 		value: 88,
 		suffix: '★',
 		label: 'Stars on My Top Library',
-		footnote: 'MobChip, later adopted by another maintainer'
+		footnote: 'MobChip, which another maintainer took over when I walked away'
 	},
 	{ value: 10, suffix: '+', label: 'Languages Shipped in Production' },
 	{
@@ -203,12 +215,12 @@ export const STATS: Stat[] = [
 		value: WAKATIME.totalHours,
 		suffix: '+ hrs',
 		label: 'Measured Editor Time',
-		footnote: `tracked by WakaTime since ${WAKATIME.since}, not self-reported`
+		footnote: `WakaTime has counted since ${WAKATIME.since}. I didn't make that number up.`
 	},
 	{
 		value: ECOSYSTEM.upstreamPRs,
-		label: 'Upstream Pull Requests',
-		footnote: `into ${ECOSYSTEM.upstreamOrgs} organizations I do not own, the first at age ${ECOSYSTEM.firstUpstreamAge}`
+		label: "Pull Requests Into Other People's Projects",
+		footnote: `${ECOSYSTEM.upstreamOrgs} organizations, the first at age ${ECOSYSTEM.firstUpstreamAge}`
 	}
 ];
 

@@ -9,6 +9,11 @@
     "README.md",
     "CONTRIBUTING.md"
   ],
+  "drupflare/anachron": [
+    "README.md",
+    "TECHNICAL_REPORT.md",
+    "SECURITY.md"
+  ],
   "drupflare/bastion": [
     "README.md",
     "MANUAL.md",
@@ -22,6 +27,10 @@
   "drupflare/cartridge": [
     "README.md",
     "ADVANCED_USAGE.md"
+  ],
+  "drupflare/dashboard": [
+    "README.md",
+    "SECURITY.md"
   ],
   "drupflare/drangler": [
     "README.md"
@@ -40,6 +49,8 @@
   ],
   "drupflare/spool": [
     "README.md",
+    "ADVANCED_USAGE.md",
+    "TECHNICAL_REPORT.md",
     "SECURITY.md"
   ],
   "drupflare/worker": [
@@ -102,6 +113,7 @@
   ],
   "gmitch215/folio": [
     "README.md",
+    "ADVANCED_USAGE.md",
     "TECHNICAL_REPORT.md",
     "CHANGELOG.md"
   ],
@@ -155,6 +167,9 @@
   "gmitch215/tinyimg": [
     "README.md",
     "TECHNICAL_REPORT.md"
+  ],
+  "gmitch215/weft": [
+    "README.md"
   ],
   "team-inceptus/inceptusnms": [
     "README.md",
