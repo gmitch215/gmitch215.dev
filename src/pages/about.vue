@@ -39,6 +39,6 @@ const { data: about } = await useAsyncData('about', () =>
 useSeoMeta({
 	title: 'About',
 	description:
-		'The person behind the code: how Gregory Mitchell went from a Discord-server hustle to building software against the loneliness epidemic.'
+		'The person behind the code: how Gregory Mitchell went from a Discord-server hustle to building runtimes, research tools and an app store product, all aimed at making an impact.'
 });
 </script>

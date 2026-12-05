@@ -103,7 +103,7 @@ export default defineNuxtConfig({
 		identity: definePerson({
 			name: 'Gregory Mitchell',
 			image: '/pictures/gregory-thinking.png',
-			description: 'FullStack Software Engineer, Game Developer, Sunglasses Enthusiast',
+			description: 'big software nerd, obnoxious f1 fan, sunglasses enthusiast',
 			url: 'https://gmitch215.dev',
 			jobTitle: 'Software Engineer',
 			alumniOf: 'Dartmouth College',

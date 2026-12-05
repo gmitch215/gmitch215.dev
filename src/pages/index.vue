@@ -141,10 +141,11 @@
 		<section class="mx-auto max-w-4xl px-6 py-24">
 			<ScrollReveal class="text-center">
 				<p class="text-primary font-mono text-sm tracking-widest uppercase">Telemetry</p>
-				<h2 class="font-display mt-2 text-3xl font-bold sm:text-4xl">The Curve Tells the Story</h2>
+				<h2 class="font-display mt-2 text-3xl font-bold sm:text-4xl">The Curve Gives It Away</h2>
 				<p class="text-muted mx-auto mt-3 max-w-xl">
-					A trickle at eleven, a plateau near 2,000 a year through the pre-AI era, then the ceiling
-					breaks: more commits through early November of 2026 than in 2024 and 2025 combined.
+					A trickle at eleven, then about 2,000 commits a year for four years. Then 2026 happened:
+					{{ latest.commits.toLocaleString('en-US') }} through {{ CENSUS_DATE }}, more than 2024 and
+					2025 put together.
 				</p>
 			</ScrollReveal>
 			<ScrollReveal
@@ -161,8 +162,8 @@
 					<span class="text-gradient-brand">Keep Moving Forward.</span>
 				</h2>
 				<p class="text-muted mx-auto mt-4 max-w-xl">
-					Seventeen thousand commits, and the one that matters most I have not written yet. If any
-					of this resonates, the best way to follow along is right here.
+					{{ contributions.toLocaleString('en-US') }} contributions and counting, and yes, a fair
+					number are dependency bumps. The good stuff is on the projects page.
 				</p>
 				<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
 					<UButton
@@ -188,7 +189,11 @@
 
 <script setup lang="ts">
 import { PLANETS, arrival } from '~/data/planets';
-import { STATS } from '~/data/timeline';
+import { CENSUS_DATE, ERAS, STATS } from '~/data/timeline';
+
+const latest = ERAS[ERAS.length - 1]!;
+const { contributions, load: loadStats } = useLiveStats();
+onMounted(loadStats);
 
 const { data: story } = await useAsyncData('story-chapters', () =>
 	queryCollection('story').order('order', 'ASC').all()
@@ -198,10 +203,11 @@ const { warp } = useWarp();
 
 const gh = useGitHub();
 onMounted(() => gh.load());
-const statValue = (s: (typeof STATS)[number]) =>
-	s.label.includes('Top Library')
-		? (gh.starsFor('gmitch215/MobChip', s.value) ?? s.value)
-		: s.value;
+const statValue = (s: (typeof STATS)[number]) => {
+	if (s.key === 'stars') return gh.starsFor('gmitch215/MobChip', s.value) ?? s.value;
+	if (s.key === 'contributions') return contributions.value;
+	return s.value;
+};
 
 const region = ref<HTMLElement | null>(null);
 const { top, height } = useElementBounding(region);
@@ -245,6 +251,6 @@ onMounted(update);
 
 useSeoMeta({
 	title: '',
-	description: `${PERSON_NAME}. ${SITE_DESCRIPTION}. ${MISSION}`
+	description: `${PERSON_NAME}, software engineer. ${SITE_DESCRIPTION}. ${MISSION}`
 });
 </script>

@@ -1,13 +1,13 @@
 export const SITE_NAME = 'gmitch215';
 export const PERSON_NAME = 'Gregory R. Mitchell';
 export const PERSON_SHORT = 'Gregory Mitchell';
-export const SITE_DESCRIPTION =
-	'Fullstack Software Engineer, Game Developer, Sunglasses Enthusiast';
+export const SITE_DESCRIPTION = 'big software nerd, obnoxious f1 fan, sunglasses enthusiast';
+export const PROFESSIONAL_TITLE = 'Software Engineer, Systems Researcher';
 export const THEME_COLOR = '#0e2100';
 export const SITE_URL = 'https://gmitch215.dev';
 export const EMAIL = 'me@gmitch215.xyz';
 
-export const MISSION = 'Building software so people feel a little less alone.';
+export const MISSION = 'Making an impact with computer science.';
 
 export interface LinkItem {
 	name: string;
@@ -48,14 +48,14 @@ export const SUPPORT_LINKS: SupportItem[] = [
 		url: 'https://github.com/sponsors/gmitch215',
 		icon: 'uil:github',
 		color: '#db61a2',
-		blurb: 'Recurring or one-time, right where the open-source work lives.'
+		blurb: 'Monthly or one-off, right next to the code.'
 	},
 	{
 		name: 'Patreon',
 		url: 'https://www.patreon.com/gmitch215',
 		icon: 'logos:patreon',
 		color: '#ff424d',
-		blurb: 'Back the mission monthly and follow the build in progress.'
+		blurb: 'Chip in monthly and watch me build things in public.'
 	},
 	{
 		name: 'Buy Me a Coffee',
