@@ -1,5 +1,8 @@
 // renders a branded 1200x630 Open Graph card to public/og.png
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+
+const live = JSON.parse(readFileSync(new URL('../src/data/live.json', import.meta.url), 'utf8'));
 
 const OUT = new URL('../public/og.png', import.meta.url).pathname;
 const AVATAR =
@@ -30,9 +33,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   <div class="wrap">
     <div class="top"><img class="av" src="${AVATAR}"><span class="handle">gmitch215</span></div>
     <h1>Gregory Mitchell</h1>
-    <div class="tag">Fullstack Software Engineer, Game Developer</div>
-    <div class="mission">Building software so people feel a little less alone.</div>
-    <div class="stats"><span><b>17,275</b> commits</span><span><b>88</b>&#9733; top library</span><span><b>10+</b> languages</span></div>
+    <div class="tag">big software nerd, obnoxious f1 fan, sunglasses enthusiast</div>
+    <div class="mission">Making an impact with computer science.</div>
+    <div class="stats"><span><b>${live.github.total.toLocaleString('en-US')}</b> contributions</span><span><b>88</b>&#9733; top library</span><span><b>10+</b> languages</span></div>
   </div>
   <div class="url">gmitch215.dev</div>
 </body></html>`;

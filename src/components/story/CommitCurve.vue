@@ -137,7 +137,7 @@
 		</svg>
 
 		<table class="sr-only">
-			<caption>
+			<caption class="sr-only">
 				Commits per year, 2019 to 2026 (2026 runs through
 				{{
 					CENSUS_DATE
@@ -166,8 +166,8 @@
 		<Transition name="fade">
 			<div
 				v-if="tip"
-				class="border-default bg-default/95 pointer-events-none absolute z-10 -translate-x-1/2 rounded-lg border px-3 py-2 text-xs shadow-lg backdrop-blur"
-				:style="{ left: `${(tip.cx / W) * 100}%`, top: `${(tip.y / H) * 100}%` }"
+				class="border-default bg-default/95 pointer-events-none absolute z-10 w-max max-w-64 -translate-x-1/2 rounded-lg border px-3 py-2 text-xs shadow-lg backdrop-blur"
+				:style="{ left: `${tipLeft}%`, top: `${(tip.y / H) * 100}%` }"
 			>
 				<p class="text-highlighted font-display font-bold">{{ tip.era.era }}</p>
 				<p class="text-muted">{{ tip.era.headline }}</p>
@@ -240,6 +240,7 @@ useIntersectionObserver(
 );
 
 const tip = computed(() => (hovered.value === null ? null : bars.value[hovered.value]));
+const tipLeft = computed(() => Math.min(86, Math.max(14, ((tip.value?.cx ?? 0) / W) * 100)));
 </script>
 
 <style scoped>
