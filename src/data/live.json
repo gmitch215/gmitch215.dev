@@ -1,0 +1,58 @@
+{
+	"github": {
+		"years": {
+			"2019": 61,
+			"2020": 30,
+			"2021": 101,
+			"2022": 2398,
+			"2023": 2329,
+			"2024": 2947,
+			"2025": 3285,
+			"2026": 11506
+		},
+		"total": 22657
+	},
+	"wakatime": {
+		"totalHours": 5046,
+		"dailyAverage": "3 hrs 10 mins",
+		"languages": [
+			{
+				"name": "Java",
+				"icon": "logos:java",
+				"pct": 22.28,
+				"hours": 1253
+			},
+			{
+				"name": "Kotlin",
+				"icon": "logos:kotlin-icon",
+				"pct": 14.57,
+				"hours": 820
+			},
+			{
+				"name": "TypeScript",
+				"icon": "logos:typescript-icon",
+				"pct": 13.4,
+				"hours": 754
+			},
+			{
+				"name": "Vue",
+				"icon": "logos:vue",
+				"pct": 5.37,
+				"hours": 302
+			},
+			{
+				"name": "PHP",
+				"icon": "logos:php",
+				"pct": 3.16,
+				"hours": 178
+			},
+			{
+				"name": "C",
+				"icon": "logos:c",
+				"pct": 2.77,
+				"hours": 156
+			}
+		]
+	},
+	"fetchedAt": "2026-12-05T18:21:46.819Z"
+}

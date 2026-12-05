@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [ master, ver/* ]
 
+  schedule:
+    - cron: '0 12 * * 1'
+
   workflow_dispatch:
 
 jobs:
@@ -45,7 +48,7 @@ jobs:
           path: .output/public
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     needs: build
     timeout-minutes: 30
