@@ -13,4 +13,4 @@ archived: true
 order: 19
 ---
 
-A harness that compiles and runs the same algorithms across eleven languages, times them, and plots the results with Kandy. Proof of multi-language fluency you cannot fake.
+A harness that compiles and runs the same algorithms across ten languages, times them, and plots the results with Kandy. You can't fake idiomatic code in ten languages at once.

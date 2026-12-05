@@ -6,9 +6,10 @@
 					<span class="text-gradient-brand">Projects</span>
 				</h1>
 				<p class="text-muted mt-3 max-w-2xl">
-					Libraries, tools, and products I have shipped across the JVM, native C, and the edge, from
-					Minecraft internals to a PHP interpreter compiled to WebAssembly. Star counts and metadata
-					are live from GitHub. Tap any project for the details.
+					Libraries, tools and products across the JVM, native C and the edge, from Minecraft
+					internals to Linux running inside a Worker. The early stuff is a teenager figuring it out.
+					The recent stuff is trying to make a dent. Star counts are live from GitHub. Tap anything
+					for details.
 				</p>
 			</ScrollReveal>
 
@@ -410,6 +411,6 @@ function openProject(p: Record<string, unknown>) {
 useSeoMeta({
 	title: 'Projects',
 	description:
-		'A galaxy of shipped work: libraries, tools, and products across the JVM, native C, and the edge. From MobChip (88 stars) to CollegeDB, edgeport, and Drupal on Cloudflare Workers.'
+		'Everything I have shipped, from Minecraft libraries like MobChip (88 stars) to edgeport, Drupal and Linux on Cloudflare Workers, and the research tools around them.'
 });
 </script>

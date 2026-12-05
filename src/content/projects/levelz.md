@@ -13,4 +13,4 @@ archived: true
 order: 26
 ---
 
-A human-readable file format for describing game levels, backed with parsers and bindings in six languages plus an IntelliJ plugin, a VSCode extension, and a CLI. More completeness than most formats get from an entire company.
+A human-readable file format for describing game levels, backed with parsers and bindings in six languages plus an IntelliJ plugin, a VSCode extension, and a CLI. Probably more tooling than a file format for game levels needed.
