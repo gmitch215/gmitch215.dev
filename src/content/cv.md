@@ -6,7 +6,7 @@ b. 2008 <br>
 [🕓 wakatime.com/@gmitch215](https://wakatime.com/@gmitch215) <br>
 
 ::insight{icon="i-lucide-badge-check" title="At a Glance"}
-17,275 commits since 2019 across 119 repositories, and published work going back to 2016, 8,045 of them in 2026 alone. An 88-star top library. 10+ languages shipped in production. Published to 6 package registries: Maven Central, Gradle Plugin Portal, npm, PyPI, Homebrew, and Packagist. 29 patches upstream into 19 organizations I do not own. One published paper.
+:live-value{k="contributions"} GitHub contributions since 2019, including :live-value{k="commits"} commits I authored across :live-value{k="repos"} repositories, :live-value{k="commits2026"} of them in 2026 alone, and published work going back to 2016. An 88-star top library. 10+ languages shipped in production. Published to 6 package registries: Maven Central, Gradle Plugin Portal, npm, PyPI, Homebrew, and Packagist. 29 pull requests upstream into 19 organizations I do not own. Three sole-author preprints on serverless runtimes and one accepted conference talk.
 ::
 
 ---
@@ -14,23 +14,22 @@ b. 2008 <br>
 ## Software Development
 
 - High Quality Software Development with over **7** years of industry experience, since 2019
-- Over **4,700** measured hours of programming, tracked by WakaTime since February 2022:
-  - **1,250+** hours in Java
-  - **820+** hours in Kotlin
-  - **710+** hours in TypeScript
-  - **300+** hours in Vue
-  - **170+** hours in PHP
-  - **140+** hours in C
+- Over **:live-value{k="wakaHours" round="100"}** measured hours of programming, tracked by WakaTime since February 2022:
+  - **:live-value{k="hours:Java" round="10"}+** hours in Java
+  - **:live-value{k="hours:Kotlin" round="10"}+** hours in Kotlin
+  - **:live-value{k="hours:TypeScript" round="10"}+** hours in TypeScript
+  - **:live-value{k="hours:Vue" round="10"}+** hours in Vue
+  - **:live-value{k="hours:PHP" round="10"}+** hours in PHP
+  - **:live-value{k="hours:C" round="10"}+** hours in C
 - Experience in dozens of languages, featuring Java, Kotlin, Vue, C/C++, and TypeScript
 - Fan of JetBrains IDEs (such as IntelliJ IDEA and WebStorm), along with Visual Studio Code, where I make JVM, JS, and other framework-related projects
 
 ## Education
 
 - [Dartmouth College](https://home.dartmouth.edu) \| Class of 2030
-  - Computer Science major, Quantitative Social Science minor
-  - Psychology kept for its research methods
-  - Aimed at the mental health and loneliness crisis
-  - Matriculating Fall 2026
+  - Computer Science major
+  - Interested in systems research and in software aimed at measurable social and environmental impact
+  - Matriculated Fall 2026
 - High School Graduate \| 2026
 
 ## Experience
@@ -64,7 +63,7 @@ b. 2008 <br>
   - Utilizes Kotlin Multiplatform as the shared typed model for both the TypeScript frontends and the backend
   - 732 test files across the services that carry a suite
 - [drupflare](https://github.com/drupflare) \| 2026-Present
-  - Fourteen repositories answering one question: can Drupal 11 run on Cloudflare Workers?
+  - Seventeen repositories answering one question: can Drupal 11 run on Cloudflare Workers?
   - PHP 8.5 statically linked to WebAssembly, executing inside a Durable Object with that object's own SQLite as the database
   - Most ship as standalone libraries, including a Drupal database driver and a documented SQLite layer for Durable Objects
   - v1.0.3 ran 27 pinned production Drupal codebases through a 13-row capability lane and found 104 defects; v1.0.4 (November 2026) verified 94 of 95 module rows and fixed three request-state leaks found by a state audit
@@ -89,7 +88,7 @@ b. 2008 <br>
 
 ## Open Source Contributions
 
-Patches merged into repositories I do not own. **29** pull requests across **19** organizations that are not mine, plus **91** issues filed into roughly **45** upstream projects, the first merged when I was 12.
+Pull requests into repositories I do not own, merged and not. **29** across **19** organizations that are not mine, plus **91** issues filed into roughly **45** upstream projects, the first merged when I was 12.
 
 - [**raysan5/raylib**](https://github.com/raysan5/raylib/pull/5397) \| 2025
   - Fixed SHA-1 computation for messages longer than 31 bytes, in one of the most widely used C game libraries
@@ -130,6 +129,27 @@ _September 2026_ \| Sole author \| [10.6084/m9.figshare.33941974](https://doi.or
 - Semantic agreement is not operational equivalence: a correctly translated regular expression cost 14 ms on the reference JVM and 11,010 ms on the host engine for identical output
 - Published and citable, not yet refereed; seeking an arXiv endorsement, with a JOSS resubmission due February 2027
 
+### Zend Park: Heap-Backed Continuations for Synchronous PHP on Serverless WebAssembly
+
+_November 2026_ \| Sole author \| Preprint \| [10.6084/m9.figshare.35044171](https://doi.org/10.6084/m9.figshare.35044171)
+
+- Documents how blocking PHP waits on an asynchronous host, which Drupflare needs for Redis, outbound HTTP and OpenID Connect login
+- A PHP 8.5 extension keeps the heap-resident frames and VM stack, exits the active invocation with `longjmp()` and re-enters `execute_ex()` when the host finishes
+- States its limits in the abstract: generator bodies and destructors fail, and one suspended chain is held per interpreter. Not yet refereed
+
+### Source-Aware Image Transformation Planning for Serverless WebAssembly
+
+_December 2026_ \| Sole author \| Preprint \| [10.5281/zenodo.24732031](https://doi.org/10.5281/zenodo.24732031)
+
+- The paper behind [tinyimg](https://github.com/gmitch215/tinyimg): plans an image transformation with symbolic rewriting, source-region propagation and codec-specific partial reconstruction
+- 3.18x planner speedup over eager execution on a representative sequence, and a finding that reduced materialization does not always reduce work: a JPEG decoded at one eighth resolution takes 20.3% of the full-resolution time, while the matching PNG configuration takes 154.7%
+- Not yet refereed
+
+## Talks
+
+- **Linux in a Worker: What Survives When the Server Doesn't?** \| SCaLE 24x, Kernel and Low Level Systems track \| Pasadena, April 2027
+  - Accepted; about [gmux](https://github.com/gmitch215/gmux)
+
 ::no-print
 
 ## Projects
@@ -140,7 +160,7 @@ _2026 - Present_
 
 - Drupal 11 running on [Cloudflare Workers](https://workers.cloudflare.com), with PHP 8.5 compiled to WebAssembly inside a Durable Object and that object's own SQLite as the database
 - No VPS, no container, no origin server, and no PHP extensions dropped to make it fit
-- Thirteen repositories, most of which stand alone: a Drupal database driver, a Workers compatibility layer, a wasm-interpreter runtime, a deployment CLI, a PHP HTTP stream wrapper, a dependency-free tar extractor, and a documented SQLite layer for Durable Objects
+- Seventeen repositories, most of which stand alone: a Drupal database driver, a Workers compatibility layer, a wasm-interpreter runtime, a deployment CLI, a PHP HTTP stream wrapper, a dependency-free tar extractor, and a documented SQLite layer for Durable Objects
 
 ### [phasm](https://github.com/drupflare/phasm)
 
@@ -154,7 +174,7 @@ _2026 - Present_
 
 _2026 - Present_
 
-- A real Linux kernel running inside one Cloudflare Worker deployment, each machine a Durable Object, on the free plan; 240 commits and untagged, with the kernel base moved to mainline 7.3 in October
+- A real Linux kernel running inside one Cloudflare Worker deployment, each machine a Durable Object, on the free plan; 278 commits and untagged, with the kernel base moved to mainline 7.3 in October
 - Boots to a BusyBox shell in a 476 ms median; `fork`, `dlopen`, job control, signals, sockets and System V IPC pass deployed
 - A 1 GiB pipeline finishes exactly across five free-plan events; a booted machine checkpoints mid-job, survives eviction and restores exactly
 - Unchanged x86-64 binaries run through Katybug, an ELF translator, matching native Linux on 117 of 117 transcript lines
@@ -181,6 +201,15 @@ _2026 - Present_
 
 - Shared WebAssembly memory and execution parallelism across isolates, as a library for Drupflare and gmux
 - Reports its limits beside its results: 7.5x on a compiled C kernel at eight workers on Node, and no speedup for a Drupal render on any backend
+- v1.3.0 stores memory as derivations, with continuations across Durable Object alarms; the memory work feeds Drupflare's Keel
+
+### [weft](https://github.com/gmitch215/weft)
+
+_December 2026 - Present_
+
+- A residual compiler for executables: finds the computation a program performs for a given observation, removes the work that observation never reads, and falls back to the original code when a guard fails or no proof exists
+- AGPL-3.0, no release. Paused on December 4 for a redesign after an overnight readout missed every gate; the best result, 1.32x, was within noise
+- Its notes record the boundary beside each headline figure, and the rerun on a second host changed the ratios
 
 ### [burrow](https://github.com/drupflare/burrow)
 

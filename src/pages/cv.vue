@@ -10,7 +10,7 @@
 					class="ring-primary/50 brand-glow mb-5 size-28 rounded-full ring-4"
 				/>
 				<h1 class="font-display text-3xl font-black sm:text-4xl">Gregory R. Mitchell</h1>
-				<p class="text-muted mt-1">{{ SITE_DESCRIPTION }}</p>
+				<p class="text-muted mt-1">{{ PROFESSIONAL_TITLE }}</p>
 
 				<div class="no-print mt-4 flex flex-wrap justify-center gap-2">
 					<UButton
@@ -184,6 +184,6 @@ const tools = [
 
 useSeoMeta({
 	title: 'Curriculum Vitae',
-	description: `Gregory R. Mitchell. Ten years shipping software, ${TOTAL_COMMITS.toLocaleString('en-US')} commits, ten languages, published to six registries. Dartmouth Class of 2030, CS + Quantitative Social Science.`
+	description: `Gregory R. Mitchell. Ten years shipping software, ${TOTAL_COMMITS.toLocaleString('en-US')} commits, ten languages, published to six registries, three sole-author preprints on serverless runtimes. Dartmouth Class of 2030, Computer Science.`
 });
 </script>
